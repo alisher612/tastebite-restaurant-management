@@ -1,0 +1,214 @@
+<section class="bg-danger text-light py-5 text-center slide-up"
+  style="background: linear-gradient(135deg, #d90429, #e63946);">
+  <div class="container">
+    <h1 class="display-4 fw-bold mb-4">Welcome to TasteBite</h1>
+    <p class="lead mb-4" style="max-width: 800px; margin: 0 auto; line-height: 1.6;">
+      At <strong>TasteBite</strong>, we bring the finest culinary experiences directly to your doorstep.
+      Whether you're craving freshly prepared gourmet meals, classic comfort foods, or unique chef specials,
+      we've got you covered. Enjoy quick and reliable delivery, hassle-free table reservations, and a menu
+      curated to satisfy every taste. Join thousands of happy customers who trust us for quality, convenience,
+      and exceptional flavor. Your next meal is just a click away!
+      Join us today and discover how delicious, effortless,
+      and enjoyable dining can truly be. Your next unforgettable meal awaits!
+    </p>
+    <div class="mt-4">
+      <a href="/menu" class="btn btn-light btn-lg rounded-pill px-5 fw-bold me-2">Explore Menu</a>
+      <a href="/reserveTable" class="btn btn-outline-light btn-lg rounded-pill px-5">Reserve Table</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= FEATURES SECTION ================= -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5 slide-up">
+      <h2 class="fw-bold">Why Choose TasteBite?</h2>
+      <p class="text-muted">Experience food ordering the modern way</p>
+    </div>
+
+    <div class="row text-center g-4">
+      <!-- Premium Quality Card -->
+      <div class="col-md-4 slide-left">
+        <div class="feature-card p-4 rounded-4 h-100">
+          <i class="fa-solid fa-burger fa-3x text-danger mb-3"></i>
+          <h5 class="fw-bold mb-2">Premium Quality</h5>
+          <p class="text-muted small">Fresh ingredients and expertly prepared dishes for the ultimate taste experience.
+          </p>
+        </div>
+      </div>
+
+      <!-- Fast Delivery Card -->
+      <div class="col-md-4 slide-up">
+        <div class="feature-card p-4 rounded-4 h-100">
+          <i class="fa-solid fa-truck-fast fa-3x text-danger mb-3"></i>
+          <h5 class="fw-bold mb-2">Fast Delivery</h5>
+          <p class="text-muted small">Hot and delicious meals delivered quickly to your doorstep, every time.</p>
+        </div>
+      </div>
+
+      <!-- Easy Reservations Card -->
+      <div class="col-md-4 slide-right">
+        <div class="feature-card p-4 rounded-4 h-100">
+          <i class="fa-solid fa-calendar-check fa-3x text-danger mb-3"></i>
+          <h5 class="fw-bold mb-2">Easy Reservations</h5>
+          <p class="text-muted small">Book tables instantly at your favorite location without waiting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= FEATURED MENU SECTION ================= -->
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="text-center mb-5 slide-up">
+      <h2 class="fw-bold">Featured Dishes</h2>
+      <p class="text-muted">
+        Customer favorites curated for you. Freshly prepared, visually delightful, and mouth-watering selections that
+        our diners love.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <% menuItems.forEach(item=> { %>
+        <div class="col-md-4 slide-left">
+          <div class="featured-card card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+            <div class="card-img-wrapper position-relative">
+              <img src="<%= item.image ? item.image : '/images/hero2.jpg' %>" class="card-img-top rounded-top-4"
+                style="height:220px; object-fit:cover;" alt="<%= item.name %>">
+
+              <!-- Hover overlay with correct conditional button -->
+              <div class="overlay d-flex align-items-center justify-content-center">
+                <% if(user){ %>
+                  <% if(user.role==='customer' ){ %>
+                    <!-- Customer logged in -->
+                    <a href="/order/<%= item._id %>" class="btn btn-danger btn-sm rounded-pill fw-bold">
+                      Order Now
+                    </a>
+
+
+                    <% } %>
+                      <!-- Admin logged in: show nothing -->
+                      <% } else { %>
+                        <!-- Guest / not logged in -->
+                        <a href="/register" class="btn btn-danger btn-sm rounded-pill fw-bold">Create Account to
+                          Order</a>
+                        <% } %>
+              </div>
+
+            </div>
+
+            <div class="card-body text-center">
+              <h5 class="fw-bold">
+                <%= item.name %>
+              </h5>
+              <p class="text-muted small">
+                <%= item.description %>
+              </p>
+              <span class="fw-bold text-danger">$<%= item.price.toFixed(2) %></span>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+    </div>
+
+    <div class="text-center mt-5 slide-up">
+      <a href="/menu" class="btn btn-danger btn-lg rounded-pill px-5 fw-bold">
+        View Full Menu
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5 slide-up">
+      <h2 class="fw-bold">How It Works</h2>
+      <p class="text-muted">Ordering from TasteBite is simple, fast, and convenient. Follow these easy steps to enjoy
+        your meal in no time.</p>
+    </div>
+
+    <div class="row text-center g-4">
+      <!-- Step 1 -->
+      <div class="col-md-3 slide-left">
+        <div class="p-4 step-card rounded-4 shadow-sm">
+          <span class="badge bg-danger rounded-circle p-3 mb-3">1</span>
+          <h6 class="fw-bold mt-3">Choose Dish</h6>
+          <p class="text-muted small">Browse the menu and select your favorite items with ease.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="col-md-3 slide-up">
+        <div class="p-4 step-card rounded-4 shadow-sm">
+          <span class="badge bg-danger rounded-circle p-3 mb-3">2</span>
+          <h6 class="fw-bold mt-3">Place Order</h6>
+          <p class="text-muted small">Confirm your selection and place your order within seconds.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="col-md-3 slide-up">
+        <div class="p-4 step-card rounded-4 shadow-sm">
+          <span class="badge bg-danger rounded-circle p-3 mb-3">3</span>
+          <h6 class="fw-bold mt-3">Fast Delivery</h6>
+          <p class="text-muted small">Enjoy hot and fresh meals delivered quickly to your doorstep.</p>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="col-md-3 slide-right">
+        <div class="p-4 step-card rounded-4 shadow-sm">
+          <span class="badge bg-danger rounded-circle p-3 mb-3">4</span>
+          <h6 class="fw-bold mt-3">Enjoy Food</h6>
+          <p class="text-muted small">Savor every bite of your delicious meal with friends and family.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= LOCATIONS SECTION ================= -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center mb-5">
+      <!-- ================= MAP / LOCATION SECTION ================= -->
+      <div class="col-lg-6 mb-4 mb-lg-0 slide-left">
+        <!-- Google Maps Embed -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.086931887271!2d-122.4194156846814!3d37.77492927975981!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085818b1e8f0fdf%3A0xa3b41a1c12345678!2sRestaurant%20Location!5e0!3m2!1sen!2sus!4v1678961234567!5m2!1sen!2sus"
+          width="100%" height="400"
+          style="border:0; border-radius:16px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: transform 0.3s ease, box-shadow 0.3s ease;"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          onmouseover="this.style.transform='scale(1.02)'; this.style.boxShadow='0 15px 30px rgba(0,0,0,0.25)';"
+          onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 10px 25px rgba(0,0,0,0.15)';"></iframe>
+      </div>
+
+      <div class="col-lg-6 slide-right">
+        <h2 class="fw-bold mb-3">Our Locations</h2>
+        <p class="text-muted mb-4">Visit our restaurants across the city...</p>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-geo-alt text-danger me-2"></i>Downtown Branch</li>
+          <li class="mb-2"><i class="bi bi-geo-alt text-danger me-2"></i>Uptown Branch</li>
+          <li class="mb-2"><i class="bi bi-geo-alt text-danger me-2"></i>Suburb Branch</li>
+        </ul>
+        <a href="/contact" class="btn btn-danger btn-lg rounded-pill px-5 mt-3">Contact With Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA RESERVATION ================= -->
+<section class="bg-danger text-light py-5 slide-up">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3">Reserve Your Table Today</h2>
+    <p class="mb-4">Make your dining experience memorable</p>
+    <a href="/reserveTable" class="btn btn-light btn-lg rounded-pill px-5 fw-bold">Book Now</a>
+  </div>
+</section>

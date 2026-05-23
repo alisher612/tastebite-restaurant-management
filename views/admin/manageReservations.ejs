@@ -1,0 +1,87 @@
+<section class="bg-danger text-light py-5 text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold">Manage Reservations</h1>
+    <p class="lead">View all reservations, update status, or delete if needed.</p>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container">
+
+    <% if (reservations.length === 0) { %>
+      <p class="text-center">No reservations yet.</p>
+    <% } else { %>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-danger">
+            <tr>
+              <th>#</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Guests</th>
+              <th>Requests</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% reservations.forEach((resv, index) => { %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td><%= resv.user ? resv.user.fullName : resv.fullName %></td>
+                <td><%= resv.date.toLocaleDateString() %></td>
+                <td><%= resv.time %></td>
+                <td><%= resv.guests %></td>
+                <td><%= resv.requests || '-' %></td>
+
+                <!-- STATUS (LIKE ORDERS PAGE) -->
+                <td>
+                  <form 
+                    action="/admin/manageReservations/<%= resv._id %>/status" 
+                    method="POST" 
+                    class="d-flex gap-2"
+                  >
+                    <select name="status" class="form-select form-select-sm">
+                      <option value="Pending" <%= resv.status === 'Pending' ? 'selected' : '' %>>
+                        Pending
+                      </option>
+                      <option value="Confirmed" <%= resv.status === 'Confirmed' ? 'selected' : '' %>>
+                        Confirmed
+                      </option>
+                      <option value="Cancelled" <%= resv.status === 'Cancelled' ? 'selected' : '' %>>
+                        Cancelled
+                      </option>
+                    </select>
+
+                    <button class="btn btn-sm btn-primary">
+                      Update
+                    </button>
+                  </form>
+                </td>
+
+                <!-- DELETE -->
+                <td>
+                  <form action="/admin/manageReservations/<%= resv._id %>/delete" method="POST">
+                    <button class="btn btn-sm btn-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+    <% } %>
+
+    <!-- Go to Dashboard -->
+    <div class="text-center mt-4">
+      <a href="/admin" class="btn btn-danger btn-lg rounded-pill px-5 fw-bold">
+        Go to Dashboard
+      </a>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,98 @@
+<!-- ================= MENU PAGE ================= -->
+<section class="bg-danger text-light py-5 text-center slide-up">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Our Delicious Menu</h1>
+        <p class="lead mb-4">
+            Explore a wide range of freshly prepared dishes, made with premium ingredients and crafted to perfection.
+            From sizzling starters to hearty main courses and indulgent desserts, there’s something for every taste.
+        </p>
+        <a href="/reserveTable" class="btn btn-outline-light btn-lg rounded-pill px-5">Reserve a Table</a>
+    </div>
+</section>
+
+
+<!-- ================= MENU FILTER / CATEGORY ================= -->
+<section class="py-5 bg-light">
+    <div class="container text-center slide-up">
+        <h2 class="fw-bold mb-4">Browse By Category</h2>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a href="/menu" class="btn btn-outline-danger rounded-pill px-4 fw-bold">All</a>
+            <a href="/menu?category=Burgers" class="btn btn-danger rounded-pill px-4 fw-bold">Burgers</a>
+            <a href="/menu?category=Pizza" class="btn btn-danger rounded-pill px-4 fw-bold">Pizza</a>
+            <a href="/menu?category=Salads" class="btn btn-danger rounded-pill px-4 fw-bold">Salads</a>
+            <a href="/menu?category=Pasta" class="btn btn-danger rounded-pill px-4 fw-bold">Pasta</a>
+            <a href="/menu?category=Desserts" class="btn btn-danger rounded-pill px-4 fw-bold">Desserts</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5 slide-up">
+            <h2 class="fw-bold">Featured Dishes</h2>
+            <p class="text-muted">
+                Hand-picked favorites that our customers love the most. Taste, freshness, and quality guaranteed.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <% menuItems.forEach(item=> { %>
+                <div class="col-md-4 slide-left">
+                    <div class="menu-card card border-0 shadow-sm h-100 rounded-4 overflow-hidden position-relative">
+                        <!-- Image with hover overlay -->
+                        <div class="card-img-wrapper position-relative">
+                            <img src="<%= item.image ? item.image : '/images/hero2.jpg' %>"
+                                class="card-img-top rounded-top-4" style="height:220px; object-fit:cover;"
+                                alt="<%= item.name %>">
+
+                            <div class="overlay d-flex align-items-center justify-content-center">
+                                <% if(user && user.role==='customer' ){ %>
+                                    <!-- Customer logged in -->
+                                    <a href="/order/<%= item._id %>" class="btn btn-danger btn-sm rounded-pill fw-bold">
+                                        Order Now
+                                    </a>
+
+
+                                    <% } else if(!user){ %>
+                                        <!-- Guest / not logged in -->
+                                        <a href="/register" class="btn btn-danger btn-sm rounded-pill fw-bold">Create
+                                            Account to Order</a>
+                                        <% } else if(user && user.role==='admin' ){ %>
+                                            <!-- Admin: show nothing -->
+                                            <% } %>
+                            </div>
+
+
+
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold">
+                                <%= item.name %>
+                            </h5>
+                            <p class="text-muted small">
+                                <%= item.description %>
+                            </p>
+                            <span class="fw-bold text-danger">$<%= item.price.toFixed(2) %></span>
+                        </div>
+                    </div>
+                </div>
+                <% }) %>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= CTA / RESERVATION ================= -->
+<section class="bg-danger text-light py-5 text-center slide-up">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Ready to Satisfy Your Hunger?</h2>
+        <p class="mb-4">
+            Reserve your table or place an order now and enjoy the TasteBite experience wherever you are!
+        </p>
+        <a href="/reserveTable" class="btn btn-light btn-lg rounded-pill px-5 fw-bold me-2">Reserve Table</a>
+        <a href="/menu" class="btn btn-outline-light btn-lg rounded-pill px-5">View Menu</a>
+    </div>
+</section>

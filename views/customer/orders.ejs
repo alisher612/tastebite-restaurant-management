@@ -1,0 +1,62 @@
+<section class="bg-danger text-light py-5 text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold">My Orders</h1>
+        <p class="lead">View all customer orders, update status, or delete if needed.</p>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    
+
+    <% if (orders.length === 0) { %>
+      <p>No orders found.</p>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-danger">
+            <tr>
+              <th>#</th>
+              <th>Items</th>
+              <th>Total Price</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% orders.forEach((order, index) => { %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td>
+                  <ul class="mb-0">
+                    <% order.items.forEach(item => { %>
+                      <li><%= item.menuItem.name %> x <%= item.quantity %></li>
+                    <% }) %>
+                  </ul>
+                </td>
+                <td>$<%= order.totalPrice.toFixed(2) %></td>
+                <td><%= order.status %></td>
+                <td><%= order.createdAt.toLocaleDateString() %></td>
+                <td>
+                  <% if(order.status === 'Pending') { %>
+                    <form action="/dashboard/orders/<%= order._id %>/cancel" method="POST" class="d-inline">
+                      <button class="btn btn-sm btn-danger">Cancel</button>
+                    </form>
+                  <% } else { %>
+                    <span class="text-muted">N/A</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+     <!-- Go to Dashboard Button -->
+        <div class="text-center mt-4">
+            <a href="/dashboard" class="btn btn-danger btn-lg rounded-pill px-5 fw-bold">
+                Go to Dashboard
+            </a>
+        </div>
+</section>

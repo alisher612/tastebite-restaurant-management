@@ -1,0 +1,16 @@
+.contact-heading {
+  position: relative;
+  display: inline-block; /* underline matches text width */
+  padding-bottom: 10px;
+}
+
+.contact-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;       /* underline length */
+  height: 4px;       /* thickness */
+  background-color: #d90429; /* theme color */
+  border-radius: 2px;
+}

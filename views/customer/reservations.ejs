@@ -1,0 +1,65 @@
+<section class="bg-danger text-light py-5 text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold">My Reservations</h1>
+        <p class="lead">View, confirm, or cancel table reservations.</p>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <% if (reservations.length===0) { %>
+            <p>No reservations found.</p>
+            <% } else { %>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-danger">
+                            <tr>
+                                <th>#</th>
+                                <th>Guests</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <!-- <th>Status</th> -->
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% reservations.forEach((resv, index)=> { %>
+                                <tr>
+                                    <td>
+                                        <%= index + 1 %>
+                                    </td>
+                                    <td>
+                                        <%= resv.guests %>
+                                    </td>
+                                    <td>
+                                        <%= new Date(resv.date).toLocaleDateString('en-US', { month: 'short' ,
+                                            day: 'numeric' , year: 'numeric' }) %>
+                                    </td>
+                                    <td>
+                                        <%= resv.time %>
+                                    </td>
+                                    <td>
+                                        <% if(resv.status==='Pending' ) { %>
+                                            <form action="/dashboard/reservations/<%= resv._id %>/cancel" method="POST"
+                                                class="d-inline">
+                                                <button class="btn btn-sm btn-danger">Cancel</button>
+                                            </form>
+                                            <% } else { %>
+                                                <span class="text-muted">N/A</span>
+                                                <% } %>
+                                    </td>
+
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } %>
+                    <!-- Go to Dashboard Button -->
+                    <div class="text-center mt-4">
+                        <a href="/dashboard" class="btn btn-danger btn-lg rounded-pill px-5 fw-bold">
+                            Go to Dashboard
+                        </a>
+                    </div>
+    </div>
+</section>

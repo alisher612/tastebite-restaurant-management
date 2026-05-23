@@ -1,0 +1,38 @@
+<section class="bg-danger text-light py-5 text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold">My Profile</h1>
+    <p class="lead">Edit your profile efficiently from this dashboard.</p>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container d-flex justify-content-center">
+   <div class="card p-4 shadow-sm rounded-4 mx-auto" style="max-width: 400px;">
+  <form action="/dashboard/profile" method="POST" enctype="multipart/form-data">
+    <div class="mb-3 text-center">
+      <% if(currentUser.profileImage) { %>
+        <img src="<%= currentUser.profileImage %>" class="rounded-circle mb-3" style="width:100px; height:100px; object-fit:cover;">
+      <% } else { %>
+        <img src="/images/default-user.png" class="rounded-circle mb-3" style="width:100px; height:100px; object-fit:cover;">
+      <% } %>
+      <input type="file" name="image" class="form-control form-control-sm mt-2">
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-bold">Full Name</label>
+      <input type="text" name="fullName" value="<%= currentUser.fullName %>" class="form-control form-control-sm" required>
+    </div>
+    <div class="text-center mt-3">
+  <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3">Update Profile</button>
+</div>
+
+  </form>
+</div>
+
+  </div>
+   <!-- Go to Dashboard Button -->
+        <div class="text-center mt-4">
+            <a href="/dashboard" class="btn btn-danger btn-lg rounded-pill px-5 fw-bold">
+                Go to Dashboard
+            </a>
+        </div>
+</section>

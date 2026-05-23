@@ -1,0 +1,83 @@
+<section class="bg-danger text-light py-5 text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold">Manage Orders</h1>
+        <p class="lead">View all customer orders, update status, or delete if needed.</p>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <% if(orders.length===0) { %>
+            <p>No orders yet.</p>
+            <% } else { %>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-danger">
+                            <tr>
+                                <th>#</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% orders.forEach((order, index)=> { %>
+                                <tr>
+                                    <td>
+                                        <%= index + 1 %>
+                                    </td>
+                                    <td>
+                                        <td>
+    <%= order.user ? order.user.fullName : "Deleted User" %>
+</td>
+                                    </td>
+                                    <td>
+                                        <% order.items.forEach(i=> { %>
+                                            <div>
+                                                <%= i.menuItem ? i.menuItem.name : "Deleted Item" %>
+                                                    x <%= i.quantity %>
+                                            </div>
+                                            <% }) %>
+                                    </td>
+                                    <td>$<%= order.totalPrice %>
+                                    </td>
+                                    <td>
+                                        <form action="/admin/manageOrders/<%= order._id %>/status" method="POST"
+                                            class="d-flex gap-2">
+                                            <select name="status" class="form-select form-select-sm">
+                                                <option value="Pending" <%=order.status==='Pending' ? 'selected' : '' %>
+                                                    >Pending</option>
+                                                <option value="Completed" <%=order.status==='Completed' ? 'selected'
+                                                    : '' %>>Completed</option>
+                                                <option value="Cancelled" <%=order.status==='Cancelled' ? 'selected'
+                                                    : '' %>>Cancelled</option>
+                                            </select>
+                                            <button class="btn btn-sm btn-primary">Update</button>
+                                        </form>
+                                    </td>
+                                    <td>
+                                        <%= order.createdAt.toLocaleString() %>
+                                    </td>
+                                    <td>
+                                        <form action="/admin/manageOrders/<%= order._id %>/delete" method="POST">
+                                            <button class="btn btn-sm btn-danger">Delete</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } %>
+
+                    <!-- Go to Dashboard Button -->
+                    <div class="text-center mt-4">
+                        <a href="/admin" class="btn btn-danger btn-lg rounded-pill px-5 fw-bold">
+                            Go to Dashboard
+                        </a>
+                    </div>
+    </div>
+</section>

@@ -1,0 +1,139 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow-sm py-3 sticky-top">
+  <div class="container">
+
+     <!-- Brand / Logo -->
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img src="/images/logo1.jpg" alt="TasteBite Logo" width="45" height="45"
+        class="me-2 rounded-circle shadow-sm logo-hover">
+      <span class="fw-bold fs-4">TasteBite</span>
+    </a>
+
+
+    <!-- Mobile toggle button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link nav-link-modern d-flex align-items-center gap-2 <% if(title==='Home'){ %>active<% } %>"
+            href="/">
+            <i class="bi bi-house-door"></i> Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-link-modern d-flex align-items-center gap-2 <% if(title==='Menu'){ %>active<% } %>"
+            href="/menu">
+            <i class="bi bi-journal-text"></i> Menu
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-link-modern d-flex align-items-center gap-2 <% if(title==='Contact'){ %>active<% } %>"
+            href="/contact">
+            <i class="bi bi-envelope"></i> Contact
+          </a>
+        </li>
+
+        <% if(currentUser && currentUser.role==='customer' ){ %>
+          <li class="nav-item">
+            <a class="nav-link nav-link-modern d-flex align-items-center gap-2 <% if(title==='Dashboard'){ %>active<% } %>"
+              href="/dashboard">
+              <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+          </li>
+          <% } %>
+
+            <% if(currentUser && currentUser.role==='admin' ){ %>
+              <li class="nav-item">
+                <a class="nav-link nav-link-modern d-flex align-items-center gap-2 <% if(title==='Admin'){ %>active<% } %>"
+                  href="/admin">
+                  <i class="bi bi-shield-lock"></i> Admin Panel
+                </a>
+              </li>
+              <% } %>
+
+      </ul>
+    </div>
+
+    <!-- Right side -->
+    <ul class="navbar-nav ms-auto align-items-center">
+
+      <% if(!currentUser){ %>
+        <li class="nav-item">
+          <a class="btn btn-outline-light me-2 rounded-pill px-4 fw-bold btn-hover" href="/login">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="btn btn-light rounded-pill px-4 text-danger fw-bold btn-hover" href="/register">
+            <i class="bi bi-person-plus me-1"></i> Register
+          </a>
+        </li>
+
+        <% } else if(currentUser.role==='customer' ){ %>
+
+          <!-- Customer view -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center user-dropdown gap-2" href="#" role="button"
+              data-bs-toggle="dropdown">
+              <img src="<%= currentUser.profileImage %>" class="rounded-circle profile-hover" width="38" height="38"
+                alt="Profile">
+              <span class="fw-semibold text-light">
+                <%= currentUser.fullName %>
+              </span>
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg animate-dropdown border-0 rounded-4">
+
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2" href="/dashboard/profile">
+                  <i class="bi bi-person"></i> Profile
+                </a>
+              </li>
+
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2" href="/dashboard/orders">
+                  <i class="bi bi-bag-check"></i> Orders
+                </a>
+              </li>
+
+              <li>
+                <a class="dropdown-item d-flex align-items-center gap-2" href="/dashboard/reservations">
+                  <i class="bi bi-calendar-check"></i> Reservations
+                </a>
+              </li>
+
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+
+              <li>
+                <a class="dropdown-item text-danger d-flex align-items-center gap-2" href="/logout">
+                  <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+              </li>
+
+            </ul>
+          </li>
+
+          <% } else if(currentUser.role==='admin' ){ %>
+
+            <!-- Admin view -->
+            <li class="nav-item">
+              <a class="btn btn-outline-light me-2 rounded-pill px-4 fw-bold btn-hover" href="/logout">
+                <i class="bi bi-box-arrow-right me-1"></i> Logout
+              </a>
+            </li>
+
+            <% } %>
+
+    </ul>
+
+  </div>
+</nav>

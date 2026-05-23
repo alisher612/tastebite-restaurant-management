@@ -1,0 +1,46 @@
+footer a {
+  position: relative;
+  transition: 
+    color 0.25s ease,
+    transform 0.25s ease,
+    text-shadow 0.25s ease;
+}
+
+/* ICONS + LINKS HOVER */
+footer a:hover {
+  color: #ffd6d6;              /* soft light red */
+  transform: translateY(-2px); /* subtle lift */
+  text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+footer a i {
+  transition: 
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+footer a:hover i {
+  transform: scale(1.1);
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+/* Logo container */
+.logo-hover {
+  transition: 
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Image hover */
+.logo-hover:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.navbar-brand span {
+  transition: color 0.3s ease;
+}
+
+.navbar-brand:hover span {
+  color: #ffd6d6; /* soft accent */
+}

@@ -1,0 +1,227 @@
+/* ====== General Transitions ====== */
+section, .card, .btn {
+  transition: all 0.3s ease-in-out;
+}
+
+/* ====== Hero Section ====== */
+section.bg-danger.text-light {
+  background: linear-gradient(135deg, #d90429, #e63946);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+section.bg-danger.text-light h1, section.bg-danger.text-light p {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====== Buttons Hover ====== */
+.btn-danger, .btn-outline-danger {
+  transition: all 0.3s ease;
+}
+.btn-danger:hover, .btn-outline-danger:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ====== Cards Hover ====== */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+
+/* ====== Icons Hover ====== */
+i.fa-solid, i.bi {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+i.fa-solid:hover, i.bi:hover {
+  transform: scale(1.2);
+  color: #e63946;
+}
+
+/* ====== Section Titles ====== */
+section h2 {
+  position: relative;
+  display: inline-block;
+}
+section h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #e63946;
+  border-radius: 2px;
+  margin-top: 6px;
+  transition: width 0.3s ease;
+}
+section h2:hover::after {
+  width: 80px;
+}
+
+/* ====== Location Section Map Hover ====== */
+iframe:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ====== Sliding Animations ====== */
+.slide-left, .slide-right, .slide-up {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.6s ease-out;
+}
+.slide-right { transform: translateX(50px); }
+.slide-up { transform: translateY(30px); }
+
+.slide-in {
+  opacity: 1 !important;
+  transform: translateX(0) translateY(0) !important;
+}
+
+/* ================= FEATURES CARDS ================= */
+.feature-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+  cursor: pointer;
+  padding: 2rem 1.5rem;
+}
+
+.feature-card i {
+  transition: transform 0.4s ease, color 0.4s ease;
+}
+
+.feature-card h5 {
+  font-size: 1.25rem;
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Hover Effects */
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+  background: #fff5f5;
+}
+
+.feature-card:hover i {
+  transform: scale(1.2);
+  color: #d90429; /* Matches navbar/theme red */
+}
+
+/* Optional: Slide animations */
+.slide-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 0.8s forwards;
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: slideLeft 0.8s forwards;
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(20px);
+  animation: slideRight 0.8s forwards;
+}
+
+@keyframes slideUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideLeft {
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideRight {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Featured Menu Cards */
+.featured-card {
+  background: #fff;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.featured-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 40px rgba(0,0,0,0.12);
+}
+
+.card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem 1rem 0 0;
+}
+
+.card-img-wrapper img {
+  transition: transform 0.5s ease;
+}
+
+.card-img-wrapper:hover img {
+  transform: scale(1.1);
+}
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(217,4,41,0.5); /* subtle red overlay */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-img-wrapper:hover .overlay {
+  opacity: 1;
+}
+
+/* Steps Cards */
+.step-card {
+  background: #fff;
+  padding: 2rem 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.step-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+}
+
+.step-card .badge {
+  font-size: 1.1rem;
+}
+
+/* Slide Animations */
+.slide-up { opacity: 0; transform: translateY(30px); animation: slideUp 0.8s forwards; }
+.slide-left { opacity: 0; transform: translateX(-30px); animation: slideLeft 0.8s forwards; }
+.slide-right { opacity: 0; transform: translateX(30px); animation: slideRight 0.8s forwards; }
+
+@keyframes slideUp { to { opacity:1; transform: translateY(0); } }
+@keyframes slideLeft { to { opacity:1; transform: translateX(0); } }
+@keyframes slideRight { to { opacity:1; transform: translateX(0); } }

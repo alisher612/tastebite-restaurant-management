@@ -1,0 +1,116 @@
+<!-- ================= RESERVE TABLE PAGE ================= -->
+<section class="bg-danger text-light py-5 text-center slide-up"
+    style="background: linear-gradient(135deg, #d90429, #e63946);">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">Reserve Your Table</h1>
+        <p class="lead mb-4" style="max-width: 800px; margin: 0 auto; line-height: 1.6;">
+            Plan your perfect dining experience with TasteBite. Book a table in advance and enjoy a seamless,
+            comfortable, and delightful meal with friends, family, or colleagues.
+        </p>
+        <a href="#reservation-form" class="btn btn-light btn-lg rounded-pill px-5 fw-bold">Book Now</a>
+    </div>
+</section>
+
+<!-- ================= RESERVATION FORM ================= -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5 slide-up">
+            <h2 class="fw-bold">Reserve Your Table Now</h2>
+            <p class="text-muted">Fill out the form below and we’ll confirm your reservation promptly.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 slide-up">
+                <form id="reservation-form" action="/reserve" method="POST"
+                    class="p-4 p-md-5 bg-white rounded-4 shadow-sm" <% if (!user || user.role !=='customer' ) { %>
+                    onsubmit="return handleGuestReservation()" <% } %>
+                        >
+
+                        <!-- Full Name -->
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label fw-bold">Full Name</label>
+                            <input type="text" name="fullName" id="fullName" class="form-control"
+                                placeholder="Your Name" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold">Email</label>
+                            <input type="email" name="email" id="email" class="form-control"
+                                placeholder="you@example.com" required>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="mb-3">
+                            <label for="phone" class="form-label fw-bold">Phone Number</label>
+                            <input type="tel" name="phone" id="phone" class="form-control" placeholder="+1 123 456 7890"
+                                required>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <!-- Date -->
+                            <div class="col-md-6">
+                                <label for="date" class="form-label fw-bold">Reservation Date</label>
+                                <input type="date" name="date" id="date" class="form-control" required>
+                            </div>
+
+                            <!-- Time -->
+                            <div class="col-md-6">
+                                <label for="time" class="form-label fw-bold">Reservation Time</label>
+                                <input type="time" name="time" id="time" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <!-- Guests -->
+                        <div class="mb-3">
+                            <label for="guests" class="form-label fw-bold">Number of Guests</label>
+                            <input type="number" name="guests" id="guests" class="form-control" placeholder="e.g., 2"
+                                min="1" required>
+                        </div>
+
+                        <!-- Special Requests -->
+                        <div class="mb-3">
+                            <label for="requests" class="form-label fw-bold">Special Requests</label>
+                            <textarea name="requests" id="requests" class="form-control" rows="3"
+                                placeholder="Dietary preferences, celebrations, etc."></textarea>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-danger btn-lg rounded-pill px-5 fw-bold">
+                                Confirm Reservation
+                            </button>
+                        </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CTA / RESERVATION ================= -->
+<section class="bg-danger text-light py-5 text-center slide-up">
+    <div class="container">
+        <h2 class="fw-bold mb-3">Looking Forward to Serving You!</h2>
+        <p class="mb-4">Book your table now and enjoy the TasteBite experience with amazing food and ambiance.</p>
+        <a href="#reservation-form" class="btn btn-light btn-lg rounded-pill px-5 fw-bold">Reserve Now</a>
+    </div>
+</section>
+
+<!-- Guest Popup -->
+<div class="modal fade" id="guestModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Create an Account</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="text-muted mb-4">
+          You need an account to reserve a table at TasteBite.
+        </p>
+        <a href="/register?redirect=/reserveTable" class="btn btn-danger rounded-pill px-4">
+          Create Account
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
